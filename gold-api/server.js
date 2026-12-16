@@ -50,9 +50,14 @@ app.get("/api/gold-rate", async (req, res) => {
             { headers, signal: AbortSignal.timeout(10000) }
         );
 
-        if (!response.ok) {
-            throw new Error("Gold API request failed");
-        }
+       if (!response.ok) {
+    const errorText = await response.text();
+
+    console.error("API Status:", response.status);
+    console.error("API Response:", errorText);
+
+    throw new Error(`Gold API failed: ${response.status}`);
+}
 
         const data = await response.json();
 

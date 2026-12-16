@@ -5,8 +5,7 @@
 
 let goldRate24 = 0;
 
-const API_URL = "/api/gold-rate";
-
+const API_URL = "http://localhost:3000/api/gold-rate";
 const currency = new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
@@ -22,61 +21,68 @@ function formatMoney(value) {
 // FETCH GOLD RATE FROM BACKEND
 // ==========================================
 
+
 async function fetchGoldRate() {
 
     const status = document.getElementById("rateStatus");
     const updated = document.getElementById("rateUpdated");
 
-    status.textContent = "Updating...";
-    status.classList.remove("error");
-
     try {
+
+        status.textContent = "Updating...";
+        status.classList.remove("error");
 
         const response = await fetch(API_URL, {
             cache: "no-store"
         });
 
         if (!response.ok) {
-            throw new Error("Unable to fetch gold rate");
+            throw new Error("API Error: " + response.status);
         }
 
         const data = await response.json();
 
-        if (!Number.isFinite(data.price24kPerGram) ||
-            data.price24kPerGram <= 0) {
-            throw new Error("Invalid gold rate");
+        console.log("Gold Rate API Data:", data);
+
+        if (!data.price24kPerGram || data.price24kPerGram <= 0) {
+            throw new Error("Invalid gold rate received");
         }
 
-        goldRate24 = data.price24kPerGram;
+        goldRate24 = Number(data.price24kPerGram);
 
-        updateRateDisplay();
+        document.getElementById("rate24").textContent =
+            formatMoney(data.price24kPerGram);
+
+        document.getElementById("rate22").textContent =
+            formatMoney(data.price22kPerGram);
+
+        document.getElementById("rate18").textContent =
+            formatMoney(data.price18kPerGram);
 
         status.textContent = "Rate Available";
 
         updated.textContent =
-            "Rate updated: " +
+            "Updated: " +
             new Date(data.updatedAt).toLocaleString("en-IN") +
             (data.delayedMinutes
                 ? " | " + data.delayedMinutes + " min delayed"
                 : "");
 
-        // Recalculate if inputs already exist
         calculateSell();
         calculateBuy();
 
     } catch (error) {
 
-        console.error(error);
+        console.error("Gold Rate Error:", error);
 
         status.textContent = "Rate Unavailable";
         status.classList.add("error");
 
-        updated.textContent =
-            "Unable to load gold rate. Please try again later.";
+        updated.textContent = "Unable to load gold rate.";
 
     }
-
 }
+
 
 
 // ==========================================
