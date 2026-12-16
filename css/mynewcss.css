@@ -302,24 +302,27 @@
 
 .about-section {
     background: #4A0E22;
-    padding: 85px 0;
+    padding: 50px 0;
     color: #fff;
     overflow: hidden;
 }
 
-/* Owner Image */
+/* Owner Image Carousel */
 .about-image-box {
     position: relative;
+    width: 100%;
+    max-width: 600px;
     padding: 15px;
-    max-width: 400px;
     margin: auto;
 }
 
 .about-image-frame {
     position: relative;
+    width: 100%;
+    height: 620px;
     padding: 8px;
-    border-radius: 15px;
     overflow: hidden;
+    border-radius: 15px;
 }
 
 /* Golden Corner Borders */
@@ -351,17 +354,17 @@
     border-radius: 0 0 12px 0;
 }
 
-/* Owner Image Size */
+/* Owner Image */
 .about-owner-image {
     width: 100%;
-    height: 420px;
+    height: 100%;
     object-fit: cover;
     display: block;
     border-radius: 10px;
     transition: transform 0.5s ease, box-shadow 0.5s ease;
 }
 
-/* Image Hover Animation */
+/* Image Hover */
 .about-image-frame:hover .about-owner-image {
     transform: scale(1.03);
     box-shadow: 0 0 25px rgba(214, 184, 63, 0.35);
@@ -371,6 +374,20 @@
 .about-image-frame:hover::after {
     width: 95px;
     height: 95px;
+}
+
+/* Carousel Zoom Animation */
+.carousel-item.active .about-owner-image {
+    animation: ownerZoom 4s ease-in-out;
+}
+
+@keyframes ownerZoom {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.08);
+    }
 }
 
 /* About Content */
@@ -407,6 +424,26 @@
     font-weight: 600;
 }
 
+/* Responsive */
+@media (max-width: 991px) {
+    .about-image-box {
+        max-width: 350px;
+    }
+
+    .about-image-frame {
+        height: 400px;
+    }
+}
+
+@media (max-width: 576px) {
+    .about-image-box {
+        max-width: 300px;
+    }
+
+    .about-image-frame {
+        height: 350px;
+    }
+}
 
 /* =====================================
    RESPONSIVE DESIGN
