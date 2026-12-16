@@ -36,6 +36,8 @@
 	<!-- Main Custom Css -->
 	<link href="css/custom.css" rel="stylesheet" media="screen">
     <link href="css/mynewcss.css" rel="stylesheet">
+    <link rel="stylesheet"
+href="css/gold-calculator.css">
 </head>
 <body>
 
@@ -814,6 +816,438 @@
     </div>
     <!-- Our Products Section End -->
 
+
+<!-- GOLD CALCULATOR SECTION START -->
+<section class="gold-calculator-section" id="gold-calculator">
+
+    <div class="container">
+
+        <!-- Section Heading -->
+        <div class="gold-calc-heading text-center">
+
+            <span class="gold-calc-tag">
+                ✦ GOLD VALUE ESTIMATOR ✦
+            </span>
+
+            <h2>
+                Gold Price <span>Calculator</span>
+            </h2>
+
+            <p>
+                Calculate your gold value or estimate the price
+                of your dream jewellery with ease.
+            </p>
+
+        </div>
+
+        <!-- Live Gold Rates -->
+        <div class="live-gold-rates">
+
+            <div class="rate-heading">
+                <div>
+                    <span class="rate-label">CURRENT GOLD MARKET RATE</span>
+                    <h4>Today's Gold Rates</h4>
+                </div>
+
+                <span class="rate-status" id="rateStatus">
+                    Connecting...
+                </span>
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <div class="rate-box">
+                        <span>24K Gold / Gram</span>
+                        <h3 id="rate24">--</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="rate-box">
+                        <span>22K Gold / Gram</span>
+                        <h3 id="rate22">--</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="rate-box">
+                        <span>18K Gold / Gram</span>
+                        <h3 id="rate18">--</h3>
+                    </div>
+                </div>
+
+            </div>
+
+            <small id="rateUpdated">
+                Fetching latest available market price...
+            </small>
+
+        </div>
+
+
+        <!-- Calculator Tabs -->
+        <div class="gold-calculator-card">
+
+            <div class="calculator-tabs">
+
+                <button type="button"
+                    class="calc-tab active"
+                    data-tab="sell">
+
+                    <i class="bi bi-arrow-left-right"></i>
+                    Sell Old Gold
+
+                </button>
+
+                <button type="button"
+                    class="calc-tab"
+                    data-tab="buy">
+
+                    <i class="bi bi-gem"></i>
+                    Buy New Jewellery
+
+                </button>
+
+            </div>
+
+
+            <!-- OLD GOLD SELL CALCULATOR -->
+            <div class="calculator-content active"
+                id="sellCalculator">
+
+                <div class="calc-title">
+                    <h3>Calculate Your Old Gold Value</h3>
+
+                    <p>
+                        Enter your jewellery details to estimate
+                        its selling value.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+
+                        <label>Gold Purity</label>
+
+                        <select id="sellPurity" class="form-select">
+                            <option value="18">18 Karat</option>
+                            <option value="20">20 Karat</option>
+                            <option value="22" selected>22 Karat</option>
+                            <option value="24">24 Karat</option>
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label>Gross Jewellery Weight (grams)</label>
+
+                        <input type="number"
+                            id="sellWeight"
+                            class="form-control"
+                            min="0"
+                            step="0.001"
+                            placeholder="Enter total weight">
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label>Stone / Non-Gold Weight (grams)</label>
+
+                        <input type="number"
+                            id="stoneWeight"
+                            class="form-control"
+                            min="0"
+                            step="0.001"
+                            value="0"
+                            placeholder="Enter stone weight">
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label>Additional Deduction (%)</label>
+
+                        <input type="number"
+                            id="sellDeduction"
+                            class="form-control"
+                            min="0"
+                            max="100"
+                            step="0.1"
+                            value="0"
+                            placeholder="Enter deduction percentage">
+
+                    </div>
+
+                </div>
+
+                <div class="calc-note">
+                    <i class="bi bi-info-circle"></i>
+
+                    Making charges and original purchase GST are
+                    not added to old gold resale value. Actual
+                    purity and stone weight must be verified.
+                </div>
+
+                <button type="button"
+                    class="calculate-btn"
+                    id="calculateSell">
+
+                    Calculate Selling Value
+                    <i class="bi bi-arrow-right"></i>
+
+                </button>
+
+                <div class="calculation-result" id="sellResult">
+
+                    <span>Estimated Selling Amount</span>
+
+                    <h2 id="sellAmount">₹0</h2>
+
+                    <div class="result-details">
+
+                        <div>
+                            Net Gold Weight
+                            <strong id="netGoldWeight">0 g</strong>
+                        </div>
+
+                        <div>
+                            Gold Rate
+                            <strong id="sellGoldRate">₹0</strong>
+                        </div>
+
+                        <div>
+                            Gold Value
+                            <strong id="sellGrossValue">₹0</strong>
+                        </div>
+
+                        <div>
+                            Deduction
+                            <strong id="sellDeductionAmount">₹0</strong>
+                        </div>
+
+                    </div>
+
+                    <p>
+                        This is an indicative estimate, not a final
+                        purchase quotation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- NEW JEWELLERY CALCULATOR -->
+            <div class="calculator-content" id="buyCalculator">
+
+                <div class="calc-title">
+
+                    <h3>Calculate New Jewellery Price</h3>
+
+                    <p>
+                        Estimate the total price of your jewellery
+                        including making charges and taxes.
+                    </p>
+
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+
+                        <label>Gold Purity</label>
+
+                        <select id="buyPurity" class="form-select">
+
+                            <option value="18">18 Karat</option>
+                            <option value="20">20 Karat</option>
+                            <option value="22" selected>22 Karat</option>
+                            <option value="24">24 Karat</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label>Gold Weight (grams)</label>
+
+                        <input type="number"
+                            id="buyWeight"
+                            class="form-control"
+                            min="0"
+                            step="0.001"
+                            placeholder="Enter gold weight">
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label>Making Charges</label>
+
+                        <input type="number"
+                            id="makingCharges"
+                            class="form-control"
+                            min="0"
+                            value="500"
+                            placeholder="Enter making charges">
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label>Making Charge Type</label>
+
+                        <select id="makingType" class="form-select">
+
+                            <option value="gram">Per Gram (₹)</option>
+
+                            <option value="percentage">
+                                Percentage (%)
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label>Wastage (%)</label>
+
+                        <input type="number"
+                            id="wastage"
+                            class="form-control"
+                            min="0"
+                            step="0.1"
+                            value="5">
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label>Stone / Diamond Charges (₹)</label>
+
+                        <input type="number"
+                            id="stoneCharges"
+                            class="form-control"
+                            min="0"
+                            value="0">
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label>GST (%)</label>
+
+                        <input type="number"
+                            id="gst"
+                            class="form-control"
+                            min="0"
+                            step="0.01"
+                            value="3">
+
+                    </div>
+
+                </div>
+
+                <div class="calc-note">
+
+                    <i class="bi bi-info-circle"></i>
+
+                    Making charges and wastage are configurable.
+                    Final tax treatment and GST should be confirmed
+                    with your accountant.
+
+                </div>
+
+                <button type="button"
+                    class="calculate-btn"
+                    id="calculateBuy">
+
+                    Calculate Jewellery Price
+                    <i class="bi bi-arrow-right"></i>
+
+                </button>
+
+
+                <div class="calculation-result" id="buyResult">
+
+                    <span>Estimated Jewellery Price</span>
+
+                    <h2 id="buyAmount">₹0</h2>
+
+                    <div class="result-details">
+
+                        <div>
+                            Gold Value
+                            <strong id="buyGoldValue">₹0</strong>
+                        </div>
+
+                        <div>
+                            Making Charges
+                            <strong id="makingAmount">₹0</strong>
+                        </div>
+
+                        <div>
+                            Wastage Charges
+                            <strong id="wastageAmount">₹0</strong>
+                        </div>
+
+                        <div>
+                            Stone Charges
+                            <strong id="buyStoneAmount">₹0</strong>
+                        </div>
+
+                        <div>
+                            Subtotal
+                            <strong id="buySubtotal">₹0</strong>
+                        </div>
+
+                        <div>
+                            GST
+                            <strong id="gstAmount">₹0</strong>
+                        </div>
+
+                    </div>
+
+                    <p>
+                        Final price may vary according to actual
+                        jewellery weight, purity and invoice.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="gold-calc-footer text-center">
+
+            <h3>Need Help With Your Gold?</h3>
+
+            <p>
+                Contact our team for accurate gold evaluation
+                and personalised assistance.
+            </p>
+
+            <a href="contact.html" class="contact-gold-btn">
+                Contact Us
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- GOLD CALCULATOR SECTION END -->
+
+
+
     <!-- Intro Video Section Start -->
     <div class="intro-video">
         <!-- Video Start -->
@@ -1578,6 +2012,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <script src="js/function.js"></script>
     <!-- Theme Panel js file -->
     <script src="../../demo.awaikenthemes.com/assets/js/theme-panel-dynamic.js"></script>
+    <script src="js/gold-calculator.js"></script>
 </body>
 
 </html>
