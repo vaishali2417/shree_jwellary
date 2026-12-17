@@ -864,6 +864,7 @@ href="css/gold-calculator.css">
 
 
 <!-- GOLD CALCULATOR SECTION START -->
+
 <section class="gold-calculator-section" id="gold-calculator">
 
     <div class="container">
@@ -886,55 +887,68 @@ href="css/gold-calculator.css">
 
         </div>
 
-        <!-- Live Gold Rates -->
-        <div class="live-gold-rates">
 
-            <div class="rate-heading">
-                <div>
-                    <span class="rate-label">CURRENT GOLD MARKET RATE</span>
-                    <h4>Today's Gold Rates</h4>
-                </div>
+        <!-- Manual Gold Rates -->
+       <!-- Manual Gold Rates -->
+<div class="live-gold-rates">
 
-                <span class="rate-status" id="rateStatus">
-                    Connecting...
-                </span>
-            </div>
-
-            <div class="row g-3">
-
-                <div class="col-md-4">
-                    <div class="rate-box">
-                        <span>24K Gold / Gram</span>
-                        <h3 id="rate24">--</h3>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="rate-box">
-                        <span>22K Gold / Gram</span>
-                        <h3 id="rate22">--</h3>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="rate-box">
-                        <span>18K Gold / Gram</span>
-                        <h3 id="rate18">--</h3>
-                    </div>
-                </div>
-
-            </div>
-
-            <small id="rateUpdated">
-                Fetching latest available market price...
-            </small>
-
+    <div class="rate-heading">
+        <div>
+            <span class="rate-label">MANUAL GOLD RATE</span>
+            <h4>Today's Gold Rates</h4>
         </div>
 
+        <span class="rate-status" id="rateStatus">
+            Manual Rate
+        </span>
+    </div>
 
-        <!-- Calculator Tabs -->
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="rate-box">
+                <label for="rate24">24K Gold / Gram (₹)</label>
+                <input type="number" class="form-control"
+                    id="rate24" min="0" step="0.01"
+                    placeholder="Enter 24K rate">
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="rate-box">
+                <label for="rate22">22K Gold / Gram (₹)</label>
+                <input type="number" class="form-control"
+                    id="rate22" min="0" step="0.01"
+                    placeholder="Enter 22K rate">
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="rate-box">
+                <label for="rate18">18K Gold / Gram (₹)</label>
+                <input type="number" class="form-control"
+                    id="rate18" min="0" step="0.01"
+                    placeholder="Enter 18K rate">
+            </div>
+        </div>
+
+    </div>
+
+    <button type="button" class="calculate-btn" id="saveRates">
+        Save Gold Rates
+    </button>
+
+    <small id="rateUpdated" aria-live="polite"></small>
+
+</div>
+
+
+
+        <!-- Calculator Card -->
         <div class="gold-calculator-card">
 
+
+            <!-- Calculator Tabs -->
             <div class="calculator-tabs">
 
                 <button type="button"
@@ -945,6 +959,7 @@ href="css/gold-calculator.css">
                     Sell Old Gold
 
                 </button>
+
 
                 <button type="button"
                     class="calc-tab"
@@ -958,37 +973,62 @@ href="css/gold-calculator.css">
             </div>
 
 
+
+            <!-- ================================= -->
             <!-- OLD GOLD SELL CALCULATOR -->
+            <!-- ================================= -->
+
             <div class="calculator-content active"
                 id="sellCalculator">
 
+
                 <div class="calc-title">
+
                     <h3>Calculate Your Old Gold Value</h3>
 
                     <p>
                         Enter your jewellery details to estimate
                         its selling value.
                     </p>
+
                 </div>
+
 
                 <div class="row g-4">
 
+
+                    <!-- Gold Purity -->
                     <div class="col-md-6">
 
-                        <label>Gold Purity</label>
+                        <label for="sellPurity">
+                            Gold Purity
+                        </label>
 
-                        <select id="sellPurity" class="form-select">
+                        <select id="sellPurity"
+                            class="form-select">
+
                             <option value="18">18 Karat</option>
+
                             <option value="20">20 Karat</option>
-                            <option value="22" selected>22 Karat</option>
+
+                            <option value="22" selected>
+                                22 Karat
+                            </option>
+
                             <option value="24">24 Karat</option>
+
                         </select>
 
                     </div>
 
+
+
+                    <!-- Gross Weight -->
                     <div class="col-md-6">
 
-                        <label>Gross Jewellery Weight (grams)</label>
+                        <label for="sellWeight">
+                            Gross Jewellery Weight (grams)
+                        </label>
 
                         <input type="number"
                             id="sellWeight"
@@ -999,9 +1039,14 @@ href="css/gold-calculator.css">
 
                     </div>
 
+
+
+                    <!-- Stone Weight -->
                     <div class="col-md-6">
 
-                        <label>Stone / Non-Gold Weight (grams)</label>
+                        <label for="stoneWeight">
+                            Stone / Non-Gold Weight (grams)
+                        </label>
 
                         <input type="number"
                             id="stoneWeight"
@@ -1013,9 +1058,14 @@ href="css/gold-calculator.css">
 
                     </div>
 
+
+
+                    <!-- Deduction -->
                     <div class="col-md-6">
 
-                        <label>Additional Deduction (%)</label>
+                        <label for="sellDeduction">
+                            Additional Deduction (%)
+                        </label>
 
                         <input type="number"
                             id="sellDeduction"
@@ -1028,54 +1078,87 @@ href="css/gold-calculator.css">
 
                     </div>
 
+
                 </div>
 
+
+
+                <!-- Note -->
                 <div class="calc-note">
+
                     <i class="bi bi-info-circle"></i>
 
                     Making charges and original purchase GST are
                     not added to old gold resale value. Actual
                     purity and stone weight must be verified.
+
                 </div>
 
+
+
+                <!-- Calculate Button -->
                 <button type="button"
                     class="calculate-btn"
                     id="calculateSell">
 
                     Calculate Selling Value
+
                     <i class="bi bi-arrow-right"></i>
 
                 </button>
 
-                <div class="calculation-result" id="sellResult">
+
+
+                <!-- Sell Result -->
+                <div class="calculation-result"
+                    id="sellResult">
 
                     <span>Estimated Selling Amount</span>
 
                     <h2 id="sellAmount">₹0</h2>
 
+
                     <div class="result-details">
+
 
                         <div>
                             Net Gold Weight
-                            <strong id="netGoldWeight">0 g</strong>
+
+                            <strong id="netGoldWeight">
+                                0 g
+                            </strong>
                         </div>
+
 
                         <div>
                             Gold Rate
-                            <strong id="sellGoldRate">₹0</strong>
+
+                            <strong id="sellGoldRate">
+                                ₹0
+                            </strong>
                         </div>
+
 
                         <div>
                             Gold Value
-                            <strong id="sellGrossValue">₹0</strong>
+
+                            <strong id="sellGrossValue">
+                                ₹0
+                            </strong>
                         </div>
+
 
                         <div>
                             Deduction
-                            <strong id="sellDeductionAmount">₹0</strong>
+
+                            <strong id="sellDeductionAmount">
+                                ₹0
+                            </strong>
                         </div>
 
+
                     </div>
+
 
                     <p>
                         This is an indicative estimate, not a final
@@ -1087,8 +1170,15 @@ href="css/gold-calculator.css">
             </div>
 
 
-            <!-- NEW JEWELLERY CALCULATOR -->
-            <div class="calculator-content" id="buyCalculator">
+
+
+            <!-- ================================= -->
+            <!-- NEW JEWELLERY BUY CALCULATOR -->
+            <!-- ================================= -->
+
+            <div class="calculator-content"
+                id="buyCalculator">
+
 
                 <div class="calc-title">
 
@@ -1101,26 +1191,43 @@ href="css/gold-calculator.css">
 
                 </div>
 
+
+
                 <div class="row g-4">
 
+
+                    <!-- Gold Purity -->
                     <div class="col-md-6">
 
-                        <label>Gold Purity</label>
+                        <label for="buyPurity">
+                            Gold Purity
+                        </label>
 
-                        <select id="buyPurity" class="form-select">
+                        <select id="buyPurity"
+                            class="form-select">
 
                             <option value="18">18 Karat</option>
+
                             <option value="20">20 Karat</option>
-                            <option value="22" selected>22 Karat</option>
+
+                            <option value="22" selected>
+                                22 Karat
+                            </option>
+
                             <option value="24">24 Karat</option>
 
                         </select>
 
                     </div>
 
+
+
+                    <!-- Gold Weight -->
                     <div class="col-md-6">
 
-                        <label>Gold Weight (grams)</label>
+                        <label for="buyWeight">
+                            Gold Weight (grams)
+                        </label>
 
                         <input type="number"
                             id="buyWeight"
@@ -1131,9 +1238,14 @@ href="css/gold-calculator.css">
 
                     </div>
 
+
+
+                    <!-- Making Charges -->
                     <div class="col-md-6">
 
-                        <label>Making Charges</label>
+                        <label for="makingCharges">
+                            Making Charges
+                        </label>
 
                         <input type="number"
                             id="makingCharges"
@@ -1144,25 +1256,42 @@ href="css/gold-calculator.css">
 
                     </div>
 
+
+
+                    <!-- Making Type -->
                     <div class="col-md-6">
 
-                        <label>Making Charge Type</label>
+                        <label for="makingType">
+                            Making Charge Type
+                        </label>
 
-                        <select id="makingType" class="form-select">
+                        <select id="makingType"
+                            class="form-select">
 
-                            <option value="gram">Per Gram (₹)</option>
+                            <option value="perGram">
+                                Per Gram (₹)
+                            </option>
 
                             <option value="percentage">
                                 Percentage (%)
+                            </option>
+
+                            <option value="fixed">
+                                Fixed Amount (₹)
                             </option>
 
                         </select>
 
                     </div>
 
+
+
+                    <!-- Wastage -->
                     <div class="col-md-6">
 
-                        <label>Wastage (%)</label>
+                        <label for="wastage">
+                            Wastage (%)
+                        </label>
 
                         <input type="number"
                             id="wastage"
@@ -1173,9 +1302,14 @@ href="css/gold-calculator.css">
 
                     </div>
 
+
+
+                    <!-- Stone Charges -->
                     <div class="col-md-6">
 
-                        <label>Stone / Diamond Charges (₹)</label>
+                        <label for="stoneCharges">
+                            Stone / Diamond Charges (₹)
+                        </label>
 
                         <input type="number"
                             id="stoneCharges"
@@ -1185,9 +1319,14 @@ href="css/gold-calculator.css">
 
                     </div>
 
+
+
+                    <!-- GST -->
                     <div class="col-md-6">
 
-                        <label>GST (%)</label>
+                        <label for="gst">
+                            GST (%)
+                        </label>
 
                         <input type="number"
                             id="gst"
@@ -1198,8 +1337,12 @@ href="css/gold-calculator.css">
 
                     </div>
 
+
                 </div>
 
+
+
+                <!-- Note -->
                 <div class="calc-note">
 
                     <i class="bi bi-info-circle"></i>
@@ -1210,55 +1353,89 @@ href="css/gold-calculator.css">
 
                 </div>
 
+
+
+                <!-- Calculate Button -->
                 <button type="button"
                     class="calculate-btn"
                     id="calculateBuy">
 
                     Calculate Jewellery Price
+
                     <i class="bi bi-arrow-right"></i>
 
                 </button>
 
 
-                <div class="calculation-result" id="buyResult">
+
+                <!-- Buy Result -->
+                <div class="calculation-result"
+                    id="buyResult">
 
                     <span>Estimated Jewellery Price</span>
 
                     <h2 id="buyAmount">₹0</h2>
 
+
                     <div class="result-details">
+
 
                         <div>
                             Gold Value
-                            <strong id="buyGoldValue">₹0</strong>
+
+                            <strong id="buyGoldValue">
+                                ₹0
+                            </strong>
                         </div>
+
 
                         <div>
                             Making Charges
-                            <strong id="makingAmount">₹0</strong>
+
+                            <strong id="makingAmount">
+                                ₹0
+                            </strong>
                         </div>
+
 
                         <div>
                             Wastage Charges
-                            <strong id="wastageAmount">₹0</strong>
+
+                            <strong id="wastageAmount">
+                                ₹0
+                            </strong>
                         </div>
+
 
                         <div>
                             Stone Charges
-                            <strong id="buyStoneAmount">₹0</strong>
+
+                            <strong id="buyStoneAmount">
+                                ₹0
+                            </strong>
                         </div>
+
 
                         <div>
                             Subtotal
-                            <strong id="buySubtotal">₹0</strong>
+
+                            <strong id="buySubtotal">
+                                ₹0
+                            </strong>
                         </div>
+
 
                         <div>
                             GST
-                            <strong id="gstAmount">₹0</strong>
+
+                            <strong id="gstAmount">
+                                ₹0
+                            </strong>
                         </div>
 
+
                     </div>
+
 
                     <p>
                         Final price may vary according to actual
@@ -1271,6 +1448,10 @@ href="css/gold-calculator.css">
 
         </div>
 
+
+
+
+        <!-- Footer Contact -->
         <div class="gold-calc-footer text-center">
 
             <h3>Need Help With Your Gold?</h3>
@@ -1280,16 +1461,31 @@ href="css/gold-calculator.css">
                 and personalised assistance.
             </p>
 
-            <a href="contact.html" class="contact-gold-btn">
+            <a href="contact.html"
+                class="contact-gold-btn">
+
                 Contact Us
+
                 <i class="bi bi-arrow-right"></i>
+
             </a>
 
         </div>
 
     </div>
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/+91 9307337077"
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener"
+   aria-label="Chat with us on WhatsApp">
 
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
 </section>
+
+
+
 <!-- GOLD CALCULATOR SECTION END -->
 
 
